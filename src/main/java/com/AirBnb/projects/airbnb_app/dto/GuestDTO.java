@@ -2,6 +2,7 @@ package com.AirBnb.projects.airbnb_app.dto;
 
 import com.AirBnb.projects.airbnb_app.entity.User;
 import com.AirBnb.projects.airbnb_app.entity.enums.Gender;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -9,6 +10,7 @@ import lombok.Data;
 public class GuestDTO {
 
     private  Long id;
+    @JsonIgnore
     private User user;
     private String name;
     private Gender gander;

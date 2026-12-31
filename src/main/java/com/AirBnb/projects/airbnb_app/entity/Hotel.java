@@ -45,8 +45,9 @@ public class Hotel {
 //    @OneToMany(mappedBy = "hotel", fetch = FetchType.LAZY)
 //    private List<Room> room;
 
+    @JsonIgnore
     @ManyToOne(optional = false, fetch = FetchType.EAGER)
-    private  User owner;
+    private User owner;
 
     @OneToMany(mappedBy = "hotel")
     @JsonIgnore

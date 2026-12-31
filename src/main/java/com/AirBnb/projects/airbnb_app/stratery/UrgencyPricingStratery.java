@@ -17,7 +17,7 @@ public class UrgencyPricingStratery implements PricingStratery{
 
         LocalDate today = LocalDate.now();
 
-        if(!inventory.getDate().isBefore(today) && inventory.getDate().isBefore(today.plusDays(7))) {
+        if(!inventory.getDate().isBefore(today) && inventory.getDate().isBefore(today.plusDays(2))) {
             price = price.multiply(BigDecimal.valueOf(1.15));
         }
         return price;

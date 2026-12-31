@@ -11,6 +11,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 @Entity
@@ -68,5 +69,10 @@ public class Booking {
 
     @Column(unique = true)
     private String paymentSessionId;
+
+    @ElementCollection
+    @CollectionTable(name = "booking_night_charge", joinColumns = @JoinColumn(name = "booking_id"))
+    @OrderBy("stayDate")
+    private List<NightCharge> charges;
 
 }

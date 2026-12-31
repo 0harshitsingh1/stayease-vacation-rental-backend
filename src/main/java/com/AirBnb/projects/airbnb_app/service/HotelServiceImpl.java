@@ -77,7 +77,11 @@ public class HotelServiceImpl implements HotelService {
             throw new UnAuthorisedException("This user does not own this hotel with id: "+id);
         }
 
+        Boolean active = hotel.getActive();
+
         modelMapper.map(hotelDTO, hotel);
+
+        hotel.setActive(active);
         hotel.setId((id));
         hotel = hotelRepository.save(hotel);
         return modelMapper.map(hotel, HotelDTO.class);

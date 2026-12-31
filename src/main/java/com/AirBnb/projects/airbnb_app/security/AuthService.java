@@ -14,6 +14,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.security.access.AccessDeniedException;
 
 import java.util.Set;
 
@@ -28,6 +29,10 @@ public class AuthService {
     private final JWTService jwtService;
 
     public UserDTO signUp(SignUpRequestDTO signUpRequestDTO){
+        if (signUpRequestDTO.getRoles() == Role.ADMIN) {
+            throw new AccessDeniedException("Admin accounts cannot be created through signup");
+        }
+
         User user = userRepository.findByEmail(signUpRequestDTO.getEmail()).orElse(null);
 
         if (user != null) {

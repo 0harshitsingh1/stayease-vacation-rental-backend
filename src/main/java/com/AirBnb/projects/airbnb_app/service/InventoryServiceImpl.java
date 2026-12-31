@@ -70,18 +70,23 @@ public class InventoryServiceImpl implements InventoryService{
 
     @Override
     public Page<HotelPriceDTO> searchHotels(HotelSearchRequest hotelSearchRequest) {
-        log.info("Searching hotels for {} city, from {} to {}", hotelSearchRequest.getCity(), hotelSearchRequest.getStartDate(), hotelSearchRequest.getEndDate());
+        LocalDate startDate = hotelSearchRequest.getStartDate();
+        LocalDate endDate = hotelSearchRequest.getEndDate();
+
+        if (!endDate.isAfter(startDate)) {
+            throw new IllegalStateException("Check-out must be after check-in");
+        }
+
+        log.info("Searching hotels for {} city, from {} to {}",
+                hotelSearchRequest.getCity(), startDate, endDate);
+
         Pageable pageable = PageRequest.of(hotelSearchRequest.getPage(), hotelSearchRequest.getSize());
-        long dateCount =
-                ChronoUnit.DAYS.between(hotelSearchRequest.getStartDate(), hotelSearchRequest.getEndDate()) + 1;
+        LocalDate lastNight = endDate.minusDays(1);
+        long dateCount = ChronoUnit.DAYS.between(startDate, endDate);
 
-//        Business logic -- 90 days
-        Page<HotelPriceDTO> hotelPage =
-                hotelMinPriceRepository.findHotelsWithAvailableInventory(hotelSearchRequest.getCity(),
-                        hotelSearchRequest.getStartDate(), hotelSearchRequest.getEndDate(), hotelSearchRequest.getRoomCount(),
-                        dateCount, pageable);
-
-        return hotelPage;
+        return hotelMinPriceRepository.findHotelsWithAvailableInventory(
+                hotelSearchRequest.getCity(), startDate, lastNight,
+                hotelSearchRequest.getRoomCount(), dateCount, pageable);
     }
 
     @Override

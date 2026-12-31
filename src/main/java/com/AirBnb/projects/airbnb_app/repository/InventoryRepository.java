@@ -109,8 +109,7 @@ public interface InventoryRepository extends JpaRepository<Inventory , Long> {
                 SET i.bookedCount = i.bookedCount - :numberOfRooms
                 WHERE i.room.id = :roomId
                   AND i.date BETWEEN :startDate AND :endDate
-                  AND (i.totalCount - i.bookedCount) >= :numberOfRooms
-                  AND i.closed = false
+                  AND i.bookedCount >= :numberOfRooms
             """)
     void cancelBooking(@Param("roomId") Long roomId,
                        @Param("startDate") LocalDate startDate,
@@ -145,6 +144,19 @@ public interface InventoryRepository extends JpaRepository<Inventory , Long> {
                          @Param("endDate") LocalDate endDate,
                          @Param("closed") boolean closed,
                          @Param("surgeFactor") BigDecimal surgeFactor);
+
+    @Modifying
+    @Query("""
+        UPDATE Inventory i
+        SET i.reservedCount = i.reservedCount - :rooms
+        WHERE i.room.id = :roomId
+          AND i.date BETWEEN :startDate AND :endDate
+          AND i.reservedCount >= :rooms
+        """)
+    void releaseReservation(@Param("roomId") Long roomId,
+                            @Param("startDate") LocalDate startDate,
+                            @Param("endDate") LocalDate endDate,
+                            @Param("rooms") int rooms);
 
 //    @Query("""
 //       SELECT new com.codingshuttle.projects.airBnbApp.dto.RoomPriceDto(

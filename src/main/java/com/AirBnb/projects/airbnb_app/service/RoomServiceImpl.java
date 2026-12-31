@@ -9,7 +9,7 @@ import com.AirBnb.projects.airbnb_app.exception.UnAuthorisedException;
 import com.AirBnb.projects.airbnb_app.repository.HotelRepository;
 import com.AirBnb.projects.airbnb_app.repository.InventoryRepository;
 import com.AirBnb.projects.airbnb_app.repository.RoomRepository;
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
@@ -56,6 +56,7 @@ public class RoomServiceImpl implements RoomService{
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<RoomDTO> getAllRoomsInHotel(Long hotelId) {
         log.info("Getting all rooms in hotel with ID: {}", hotelId);
         Hotel hotel = hotelRepository
@@ -76,14 +77,15 @@ public class RoomServiceImpl implements RoomService{
     @Override
     public RoomDTO getRoomById(Long roomId) {
         log.info("Getting the room with ID: {}", roomId);
-        Room room = roomRepository
-                .findById(roomId)
-                .orElseThrow(() -> new ResourceNotFoundException("Hotel not found with ID: "+ roomId));
+
+        Room room = roomRepository.findById(roomId)
+                .orElseThrow(() -> new ResourceNotFoundException("Room not found with ID: "+ roomId));
 
         return  modelMapper.map(room, RoomDTO.class);
     }
 
     @Override
+    @Transactional
     public void deleteRoomById(Long roomId) {
         log.info("Deleting the room with ID: {}", roomId);
         Room room = roomRepository

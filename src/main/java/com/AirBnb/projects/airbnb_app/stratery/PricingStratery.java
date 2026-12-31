@@ -7,4 +7,5 @@ import java.math.BigDecimal;
 public interface PricingStratery {
 
     BigDecimal calculatePrice(Inventory inventory);
+
 }

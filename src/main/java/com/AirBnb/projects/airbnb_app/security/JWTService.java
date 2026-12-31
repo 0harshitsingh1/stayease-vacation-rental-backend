@@ -13,7 +13,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Date;
 
 @Service
-public class JWTService {
+public class    JWTService {
 
 
     @Value("${JWT_SECRET}")
